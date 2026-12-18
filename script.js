@@ -110,14 +110,9 @@ const transactions = [
  */
 
 function calculateTotal(type) {
-  const filteredTransactions = transactions.filter(
-    (transaction) => transaction.type === type,
-  );
-
-  const totalAmount = filteredTransactions.reduce(
-    (acc, cur) => acc + cur.amount,
-    0,
-  );
+  const totalAmount = transactions
+    .filter((transaction) => transaction.type === type)
+    .reduce((acc, cur) => acc + cur.amount, 0);
 
   return totalAmount;
 }
