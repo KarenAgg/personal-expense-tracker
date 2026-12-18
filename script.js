@@ -117,8 +117,12 @@ function calculateTotal(type) {
   return totalAmount;
 }
 
+const calculateBalance = () =>
+  calculateTotal("income") - calculateTotal("expense");
+
 console.log(calculateTotal("income"));
 console.log(formatCurrency(calculateTotal("expense")));
+console.log(calculateBalance());
 
 // ===== FORMATTING =====
 // Format only for display; keep raw numbers in calculations
