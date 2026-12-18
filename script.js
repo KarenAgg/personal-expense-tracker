@@ -103,33 +103,26 @@ const transactions = [
 
 // ===== CALCULATIONS =====
 
-function calculateIncome() {
-  const incomeTransactions = transactions.filter(function (transaction) {
-    return transaction.type === "income";
+/**
+ * Calculates the total amount of transactions of a given type.
+ * @param {string} type - Transaction type: "income" or "expense"
+ * @returns {number} The sum of all matching amounts
+ */
+
+function calculateTotal(type) {
+  const filteredTransactions = transactions.filter(function (transaction) {
+    return transaction.type === type;
   });
 
-  const totalIncome = incomeTransactions.reduce(function (acc, cur) {
+  const totalAmount = filteredTransactions.reduce(function (acc, cur) {
     return acc + cur.amount;
   }, 0);
 
-  return totalIncome;
+  return totalAmount;
 }
 
-console.log(calculateIncome());
-
-//CALCULATE EXPENSES
-
-function calculateExpenses() {
-  const expenseTransactions = transactions.filter(function (transaction) {
-    return transaction.type === "expense";
-  });
-
-  const totalExpenses = expenseTransactions.reduce(function (acc, cur) {
-    return acc + cur.amount;
-  }, 0);
-
-  return totalExpenses;
-}
+console.log(calculateTotal("income"));
+console.log(formatCurrency(calculateTotal("expense")));
 
 // ===== FORMATTING =====
 // Format only for display; keep raw numbers in calculations
@@ -140,5 +133,3 @@ function formatCurrency(value) {
     currency: "USD",
   }).format(value);
 }
-
-console.log(formatCurrency(calculateExpenses()));
