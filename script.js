@@ -137,16 +137,19 @@ function renderSummary() {
 function renderTransactions() {
   listTransaction.innerHTML = "";
 
-  transactions.forEach((transaction) => {
+  const sortedTransactions = [...transactions].sort(
+    (a, b) => new Date(b.date) - new Date(a.date),
+  );
+
+  sortedTransactions.forEach((transaction) => {
     const row = document.createElement("tr");
 
     row.innerHTML = `
       <td>${transaction.description}</td>
       <td>${transaction.category}</td>
-      <td>${transaction.date}</td>
+      <td>${formatDate(transaction.date)}</td>
       <td class="${transaction.type}">${formatCurrency(transaction.amount)}</td>
     `;
-
     listTransaction.appendChild(row);
   });
 }
@@ -166,4 +169,13 @@ function formatCurrency(value) {
     style: "currency",
     currency: "USD",
   }).format(value);
+}
+
+function formatDate(date) {
+  return new Intl.DateTimeFormat("en-US", {
+    month: "numeric",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(date));
 }
