@@ -106,8 +106,15 @@ const transactions = [
 const incomeDisplay = document.querySelector("#total-income");
 const expenseDisplay = document.querySelector("#total-expenses");
 const balanceDisplay = document.querySelector("#balance");
-
 const listTransaction = document.querySelector("#transaction-list");
+
+const formTransaction = document.querySelector("#transaction-form");
+const inputDescription = document.querySelector("#description");
+const inputAmount = document.querySelector("#amount");
+const inputType = document.querySelector("#type");
+const inputCategory = document.querySelector("#category");
+const inputDate = document.querySelector("#date");
+const formError = document.querySelector("#form-error");
 
 // ===== CALCULATIONS =====
 
@@ -117,6 +124,11 @@ const listTransaction = document.querySelector("#transaction-list");
  * @returns {number} The sum of all matching amounts
  */
 
+function init() {
+  setDefaultDate();
+  render();
+}
+
 function calculateTotal(type) {
   const totalAmount = transactions
     .filter((transaction) => transaction.type === type)
@@ -125,8 +137,9 @@ function calculateTotal(type) {
   return totalAmount;
 }
 
-const calculateBalance = () =>
-  calculateTotal("income") - calculateTotal("expense");
+function calculateBalance() {
+  return calculateTotal("income") - calculateTotal("expense");
+}
 
 function renderSummary() {
   incomeDisplay.textContent = formatCurrency(calculateTotal("income"));
@@ -154,6 +167,10 @@ function renderTransactions() {
   });
 }
 
+function setDefaultDate() {
+  inputDate.value = new Date().toLocaleDateString("en-CA");
+}
+
 function render() {
   renderSummary();
   renderTransactions();
@@ -179,3 +196,5 @@ function formatDate(date) {
     timeZone: "UTC",
   }).format(new Date(date));
 }
+
+init();
