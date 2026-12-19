@@ -111,8 +111,8 @@ const listTransaction = document.querySelector("#transaction-list");
 const formTransaction = document.querySelector("#transaction-form");
 const inputDescription = document.querySelector("#description");
 const inputAmount = document.querySelector("#amount");
-const inputType = document.querySelector("#type");
-const inputCategory = document.querySelector("#category");
+const selectType = document.querySelector("#type");
+const selectCategory = document.querySelector("#category");
 const inputDate = document.querySelector("#date");
 const formError = document.querySelector("#form-error");
 
@@ -126,6 +126,7 @@ const formError = document.querySelector("#form-error");
 
 function init() {
   setDefaultDate();
+  formTransaction.addEventListener("submit", handleSubmit);
   render();
 }
 
@@ -167,16 +168,14 @@ function renderTransactions() {
   });
 }
 
-function setDefaultDate() {
-  inputDate.value = new Date().toLocaleDateString("en-CA");
-}
-
 function render() {
   renderSummary();
   renderTransactions();
 }
 
-render();
+function setDefaultDate() {
+  inputDate.value = new Date().toLocaleDateString("en-CA");
+}
 
 // ===== FORMATTING =====
 // Format only for display; keep raw numbers in calculations
@@ -195,6 +194,20 @@ function formatDate(date) {
     year: "numeric",
     timeZone: "UTC",
   }).format(new Date(date));
+}
+
+// ===== EVENT HANDLERS =====
+
+function handleSubmit(event) {
+  event.preventDefault();
+
+  const description = inputDescription.value.trim();
+  const amount = Number(inputAmount.value);
+  const type = selectType.value;
+  const category = selectCategory.value;
+  const date = inputDate.value;
+
+  console.log(description, amount, type, category, date);
 }
 
 init();
