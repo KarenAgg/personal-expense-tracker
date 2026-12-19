@@ -101,6 +101,14 @@ const transactions = [
   },
 ];
 
+// ===== DOM ELEMENTS =====
+
+const incomeDisplay = document.querySelector("#total-income");
+const expenseDisplay = document.querySelector("#total-expenses");
+const balanceDisplay = document.querySelector("#balance");
+
+const listTransaction = document.querySelector("#transaction-list");
+
 // ===== CALCULATIONS =====
 
 /**
@@ -120,9 +128,35 @@ function calculateTotal(type) {
 const calculateBalance = () =>
   calculateTotal("income") - calculateTotal("expense");
 
-console.log(calculateTotal("income"));
-console.log(formatCurrency(calculateTotal("expense")));
-console.log(calculateBalance());
+function renderSummary() {
+  incomeDisplay.textContent = formatCurrency(calculateTotal("income"));
+  expenseDisplay.textContent = formatCurrency(calculateTotal("expense"));
+  balanceDisplay.textContent = formatCurrency(calculateBalance());
+}
+
+function renderTransactions() {
+  listTransaction.innerHTML = "";
+
+  transactions.forEach((transaction) => {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${transaction.description}</td>
+      <td>${transaction.category}</td>
+      <td>${transaction.date}</td>
+      <td class="${transaction.type}">${formatCurrency(transaction.amount)}</td>
+    `;
+
+    listTransaction.appendChild(row);
+  });
+}
+
+function render() {
+  renderSummary();
+  renderTransactions();
+}
+
+render();
 
 // ===== FORMATTING =====
 // Format only for display; keep raw numbers in calculations
