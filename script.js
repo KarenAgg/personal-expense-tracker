@@ -207,7 +207,39 @@ function handleSubmit(event) {
   const category = selectCategory.value;
   const date = inputDate.value;
 
-  console.log(description, amount, type, category, date);
+  const errorMessage = validateTransaction(description, amount, date);
+
+  if (errorMessage) {
+    formError.textContent = errorMessage;
+    return;
+  }
+
+  formError.textContent = "";
+
+  console.log("Valid!", description, amount, type, category, date);
+}
+
+/**
+ * Validates the form data before creating a transaction.
+ * @param {string} description
+ * @param {number} amount
+ * @param {string} date
+ * @returns {string} An error message, or an empty string if everything is valid
+ */
+function validateTransaction(description, amount, date) {
+  if (description === "") {
+    return "Please enter a description.";
+  }
+
+  if (Number.isNaN(amount) || amount <= 0) {
+    return "Amount must be greater than zero.";
+  }
+
+  if (date === "") {
+    return "Please select a date.";
+  }
+
+  return "";
 }
 
 init();
