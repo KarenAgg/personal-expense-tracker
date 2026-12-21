@@ -148,6 +148,12 @@ function renderSummary() {
   balanceDisplay.textContent = formatCurrency(calculateBalance());
 }
 
+function createCell(text) {
+  const cell = document.createElement("td");
+  cell.textContent = text;
+  return cell;
+}
+
 function renderTransactions() {
   listTransaction.innerHTML = "";
 
@@ -158,12 +164,15 @@ function renderTransactions() {
   sortedTransactions.forEach((transaction) => {
     const row = document.createElement("tr");
 
-    row.innerHTML = `
-      <td>${transaction.description}</td>
-      <td>${transaction.category}</td>
-      <td>${formatDate(transaction.date)}</td>
-      <td class="${transaction.type}">${formatCurrency(transaction.amount)}</td>
-    `;
+    const amountCell = createCell(formatCurrency(transaction.amount));
+    amountCell.classList.add(transaction.type);
+
+    row.append(
+      createCell(transaction.description),
+      createCell(transaction.category),
+      createCell(formatDate(transaction.date)),
+      amountCell,
+    );
     listTransaction.appendChild(row);
   });
 }
@@ -228,7 +237,7 @@ function handleSubmit(event) {
   transactions.push(newTransaction);
 
   render();
-  console.log(transactions);
+  reset();
 }
 
 /**
@@ -252,6 +261,12 @@ function validateTransaction(description, amount, date) {
   }
 
   return "";
+}
+
+function reset() {
+  formTransaction.reset();
+  setDefaultDate();
+  inputDescription.focus();
 }
 
 init();
