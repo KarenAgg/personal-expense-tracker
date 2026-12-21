@@ -216,7 +216,19 @@ function handleSubmit(event) {
 
   formError.textContent = "";
 
-  console.log("Valid!", description, amount, type, category, date);
+  const newTransaction = {
+    id: Date.now(),
+    description,
+    amount,
+    type,
+    category,
+    date,
+  };
+
+  transactions.push(newTransaction);
+
+  render();
+  console.log(transactions);
 }
 
 /**
