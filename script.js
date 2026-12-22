@@ -247,6 +247,7 @@ function handleSubmit(event) {
 
   transactions.push(newTransaction);
 
+  saveTransactions();
   render();
   reset();
 }
@@ -261,6 +262,7 @@ function handleDelete(event) {
   const id = Number(event.target.dataset.id);
   transactions = transactions.filter((transaction) => transaction.id !== id);
 
+  saveTransactions();
   render();
 }
 
@@ -291,6 +293,10 @@ function reset() {
   formTransaction.reset();
   setDefaultDate();
   inputDescription.focus();
+}
+
+function saveTransactions() {
+  localStorage.setItem("transactions", JSON.stringify(transactions));
 }
 
 init();
