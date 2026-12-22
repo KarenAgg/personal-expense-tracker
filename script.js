@@ -2,7 +2,7 @@
 
 // ===== DATA =====
 
-const transactions = [
+let transactions = [
   {
     id: 1,
     description: "Salary",
@@ -127,6 +127,7 @@ const formError = document.querySelector("#form-error");
 function init() {
   setDefaultDate();
   formTransaction.addEventListener("submit", handleSubmit);
+  listTransaction.addEventListener("click", handleDelete);
   render();
 }
 
@@ -164,6 +165,15 @@ function renderTransactions() {
   sortedTransactions.forEach((transaction) => {
     const row = document.createElement("tr");
 
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "×";
+    deleteButton.classList.add("delete-btn");
+    deleteButton.dataset.id = transaction.id;
+    deleteButton.setAttribute("aria-label", "Delete transaction");
+
+    const actionCell = document.createElement("td");
+    actionCell.append(deleteButton);
+
     const amountCell = createCell(formatCurrency(transaction.amount));
     amountCell.classList.add(transaction.type);
 
@@ -172,6 +182,7 @@ function renderTransactions() {
       createCell(transaction.category),
       createCell(formatDate(transaction.date)),
       amountCell,
+      actionCell,
     );
     listTransaction.appendChild(row);
   });
@@ -238,6 +249,19 @@ function handleSubmit(event) {
 
   render();
   reset();
+}
+
+function handleDelete(event) {
+  if (!event.target.classList.contains("delete-btn")) {
+    return;
+  }
+
+  confirm("Delete this transaction?");
+
+  const id = Number(event.target.dataset.id);
+  transactions = transactions.filter((transaction) => transaction.id !== id);
+
+  render();
 }
 
 /**
