@@ -123,18 +123,18 @@ const formError = document.querySelector("#form-error");
 
 // ===== CALCULATIONS =====
 
-/**
- * Calculates the total amount of transactions of a given type.
- * @param {string} type - Transaction type: "income" or "expense"
- * @returns {number} The sum of all matching amounts
- */
-
 function init() {
   setDefaultDate();
   formTransaction.addEventListener("submit", handleSubmit);
   listTransaction.addEventListener("click", handleDelete);
   render();
 }
+
+/**
+ * Calculates the total amount of transactions of a given type.
+ * @param {string} type - Transaction type: "income" or "expense"
+ * @returns {number} The sum of all matching amounts
+ */
 
 function calculateTotal(type) {
   const totalAmount = transactions
@@ -164,18 +164,16 @@ function renderTransactions() {
   listTransaction.innerHTML = "";
 
   if (transactions.length === 0) {
-    if (transactions.length === 0) {
-      const emptyRow = document.createElement("tr");
-      const emptyCell = document.createElement("td");
+    const emptyRow = document.createElement("tr");
+    const emptyCell = document.createElement("td");
 
-      emptyCell.colSpan = 5;
-      emptyCell.textContent = "No transactions yet.";
-      emptyCell.classList.add("empty-message");
+    emptyCell.colSpan = 5;
+    emptyCell.textContent = "No transactions yet.";
+    emptyCell.classList.add("empty-message");
 
-      emptyRow.appendChild(emptyCell);
-      listTransaction.appendChild(emptyRow);
-      return;
-    }
+    emptyRow.appendChild(emptyCell);
+    listTransaction.appendChild(emptyRow);
+    return;
   }
 
   const sortedTransactions = [...transactions].sort(
@@ -277,7 +275,9 @@ function handleDelete(event) {
     return;
   }
 
-  confirm("Delete this transaction?");
+  if (!confirm("Delete this transaction?")) {
+    return;
+  }
 
   const id = Number(event.target.dataset.id);
   transactions = transactions.filter((transaction) => transaction.id !== id);
